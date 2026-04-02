@@ -1,0 +1,41 @@
+import random
+
+# Input Validation
+while True:
+    try:
+        user_response = input("Type rock, paper or scissors:").lower().strip()  
+
+        if user_response == "rock":
+            break
+        elif user_response == "paper":
+            break   
+        elif user_response == "scissors":
+            break
+        else:
+            print("Error: Invalid request")
+    except ValueError:
+        print("Error: Invalid request")
+
+# Computer Input
+response_options = ["rock", "paper", "scissors"]
+computer_response = random.choice(response_options)
+print(f"\nYou chose: {user_response} \nComputer chose: {computer_response}\n")
+
+# User_Choice vs. Computer_choice Output (Game Logic)
+if user_response == computer_response:
+     print(f"Both players chose {user_response} It's a tie!")
+elif user_response == "rock":
+     if computer_response == "scissors":
+        print("Rock beats Scissors! You Win!")
+     else:
+        print("Paper covers rock!: You lose!")
+elif user_response == "paper":
+     if computer_response == "rock":
+        print("Paper covers rock! You Win!")
+     else:
+        print("Scissors cut paper! You lose!")
+elif user_response == "scissors":
+     if computer_response == "paper":
+        print("Scissors cut paper! You Win!")
+     else:
+        print("Rock beats scissors! You lose!")
